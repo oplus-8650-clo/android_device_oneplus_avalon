@@ -934,6 +934,10 @@ odm/vendor/firmware/alipay.b07
 odm/vendor/firmware/alipay.b08
 odm/vendor/firmware/alipay.mdt
 
+# GNSS
+odm/etc/gps.conf
+odm/etc/izat.conf
+
 # Graphics firmware
 vendor/firmware/gen70900_aqe.fw
 vendor/firmware/gen70900_sqe.fw
@@ -969,6 +973,9 @@ odm/lib64/libQnnSystem.so
 odm/etc/nfc/libnfc-mtp-SN220.conf_24211:vendor/etc/libnfc-nxp.conf
 odm/etc/nfc/libnfc-nci.conf_24211:vendor/etc/libnfc-nci-NXP.conf
 odm/etc/nfc/sn220u.bin_sn220tu_fw_01_01_45:vendor/firmware/pn560.bin
+
+# RIL (Oplus)
+odm/etc/QtiFtmPublicKey.pem
 
 # Ringtones
 my_stock/media/audio/ringtones/OnePlus_new_feeling.ogg:product/media/audio/ringtones/OnePlus_new_feeling.ogg
@@ -1094,6 +1101,9 @@ vendor/firmware/vpu30_2v.mbn
 vendor/firmware/vpu30_2v_unsigned.mbn
 vendor/firmware/vpu33_4v.mbn
 vendor/firmware/vpu33_4v_unsigned.mbn
+
+# Widevine DRM
+vendor/etc/oplus_Widevine_licenses.pfm
 
 # WiFi
 odm/etc/wifi/qca6750/bdwlan.b0e
