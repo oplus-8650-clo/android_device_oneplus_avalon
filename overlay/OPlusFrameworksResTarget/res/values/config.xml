@@ -20,7 +20,7 @@
          -2 is invalid so setting will resort to int value specified above.
          Set this to 0.0 to allow screen to go to minimal brightness.
          The user is forbidden from setting the brightness below this level. -->
-    <item type="dimen" name="config_screenBrightnessSettingMinimumFloat">0.019607843</item>
+    <item type="dimen" name="config_screenBrightnessSettingMinimumFloat">0.0</item>
 
     <!-- Maximum screen brightness allowed by the power manager.
          -2 is invalid so setting will resort to int value specified above.
@@ -31,7 +31,7 @@
     <!-- Default screen brightness setting set.
          -2 is invalid so setting will resort to int value specified above.
          Must be in the range specified by minimum and maximum. -->
-    <item type="dimen" name="config_screenBrightnessSettingDefaultFloat">0.45882353</item>
+    <item type="dimen" name="config_screenBrightnessSettingDefaultFloat">0.40945473</item>
 
     <!-- Screen brightness used to dim the screen while dozing in a very low power state.
          May be less than the minimum allowed brightness setting
@@ -42,6 +42,12 @@
          STATE_ON. Setting this to true will skip the brightness ramp to the last stored active
          brightness value and will repeat for the following ramp if autobrightness is enabled. -->
     <bool name="config_skipScreenOnBrightnessRamp">true</bool>
+
+    <!-- Amount of time it takes for the light sensor to warm up in milliseconds.
+         For this time after the screen turns on, the Power Manager
+         will not debounce light sensor readings -->
+    <!-- The STK36C01 can initially report 0 lux in sunlight. -->
+    <integer name="config_lightSensorWarmupTime">500</integer>
 
     <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
          for debouncing the light sensor.  Different constants are used to debounce the light sensor
@@ -79,14 +85,43 @@
     <integer-array name="config_autoBrightnessLevels">
         <item>2</item>
         <item>4</item>
-        <item>5</item>
+        <item>6</item>
+        <item>8</item>
         <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
         <item>40</item>
+        <item>60</item>
+        <item>95</item>
         <item>100</item>
-        <item>325</item>
-        <item>1250</item>
+        <item>200</item>
+        <item>300</item>
+        <item>400</item>
+        <item>500</item>
+        <item>600</item>
+        <item>700</item>
+        <item>800</item>
+        <item>900</item>
+        <item>1000</item>
+        <item>1100</item>
+        <item>1200</item>
+        <item>1300</item>
+        <item>1400</item>
+        <item>1500</item>
+        <item>1600</item>
+        <item>1700</item>
+        <item>1800</item>
+        <item>1900</item>
+        <item>2000</item>
+        <item>2500</item>
+        <item>3000</item>
         <item>3500</item>
-        <item>5500</item>
+        <item>4000</item>
+        <item>5000</item>
+        <item>6000</item>
+        <item>10000</item>
     </integer-array>
 
     <!-- Array of desired screen brightness in nits corresponding to the lux values
@@ -101,59 +136,48 @@
          This array should have size one greater than the size of the config_autoBrightnessLevels
          array. The brightness values must be non-negative and non-decreasing. This must be
          overridden in platform specific overlays -->
+    <!-- Avalon supplies the backlight and nits mapping in displayconfig.xml. -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>2</item>
-        <item>7</item>
-        <item>10</item>
-        <item>12</item>
-        <item>24</item>
-        <item>95</item>
-        <item>111</item>
-        <item>149</item>
-        <item>192</item>
-        <item>252</item>
-        <item>500</item>
-    </array>
-
-    <!-- An array describing the screen's backlight values corresponding to the brightness
-         values in the config_screenBrightnessNits array.
-
-         This array should be equal in size to config_screenBrightnessBacklight. -->
-    <integer-array name="config_screenBrightnessBacklight">
-        <item>0</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-        <item>12</item>
-        <item>48</item>
-        <item>57</item>
-        <item>76</item>
-        <item>98</item>
-        <item>129</item>
-        <item>255</item>
-    </integer-array>
-
-    <!-- An array of floats describing the screen brightness in nits corresponding to the backlight
-         values in the config_screenBrightnessBacklight array.  On OLED displays these  values
-         should be measured with an all white image while the display is in the fully on state.
-         Note that this value should *not* reflect the maximum brightness value for any high
-         brightness modes but only the maximum brightness value obtainable in a sustainable manner.
-
-         This array should be equal in size to config_screenBrightnessBacklight -->
-    <array name="config_screenBrightnessNits">
-        <item>0</item>
-        <item>5</item>
-        <item>7</item>
-        <item>10</item>
-        <item>12</item>
-        <item>24</item>
-        <item>95</item>
-        <item>111</item>
-        <item>149</item>
-        <item>192</item>
-        <item>252</item>
-        <item>500</item>
+        <item>2.5</item>
+        <item>7.5</item>
+        <item>13.0</item>
+        <item>18.0</item>
+        <item>25.0</item>
+        <item>30.0</item>
+        <item>38.0</item>
+        <item>45.0</item>
+        <item>50.0</item>
+        <item>55.0</item>
+        <item>60.0</item>
+        <item>70.0</item>
+        <item>79.0</item>
+        <item>82.0</item>
+        <item>90.0</item>
+        <item>98.0</item>
+        <item>106.0</item>
+        <item>113.0</item>
+        <item>121.0</item>
+        <item>129.0</item>
+        <item>137.0</item>
+        <item>144.0</item>
+        <item>152.0</item>
+        <item>160.0</item>
+        <item>168.0</item>
+        <item>177.0</item>
+        <item>185.0</item>
+        <item>194.0</item>
+        <item>203.0</item>
+        <item>212.0</item>
+        <item>222.0</item>
+        <item>232.0</item>
+        <item>243.0</item>
+        <item>280.0</item>
+        <item>317.0</item>
+        <item>353.0</item>
+        <item>391.0</item>
+        <item>408.0</item>
+        <item>435.0</item>
+        <item>500.0</item>
     </array>
 
     <!-- Array of ambient lux threshold values. This is used for determining hysteresis constraint
@@ -184,8 +208,8 @@
          description for how the constraint value is chosen. -->
     <integer-array name="config_ambientBrighteningThresholds">
         <item>5000</item> <!--     0 - 50    -->
-        <item>1500</item> <!--    50 - 115   -->
-        <item>750</item>  <!--   115 - 500   -->
+        <item>1500</item> <!--    50 - 150   -->
+        <item>750</item>  <!--   150 - 500   -->
         <item>600</item>  <!--   500 - 1000  -->
         <item>500</item>  <!--  1000 - 2000  -->
         <item>500</item>  <!--  2000 - 4000  -->
@@ -199,9 +223,9 @@
          the screen brightness is recalculated. See the config_ambientThresholdLevels
          description for how the constraint value is chosen. -->
     <integer-array name="config_ambientDarkeningThresholds">
-        <item>1</item>    <!--     0 - 50    -->
-        <item>50</item>   <!--    50 - 150   -->
-        <item>450</item>  <!--   115 - 500   -->
+        <item>500</item>  <!--     0 - 50    -->
+        <item>500</item>  <!--    50 - 150   -->
+        <item>450</item>  <!--   150 - 500   -->
         <item>500</item>  <!--   500 - 1000  -->
         <item>500</item>  <!--  1000 - 2000  -->
         <item>500</item>  <!--  2000 - 4000  -->
