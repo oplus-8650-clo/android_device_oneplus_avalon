@@ -312,6 +312,16 @@
             <timeMaxSecs>300</timeMaxSecs>
             <timeMinSecs>60</timeMinSecs>
         </timing>
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.0</sdrNits>
+                <hdrRatio>8.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>540.0</sdrNits>
+                <hdrRatio>3.98</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
     </highBrightnessMode>
 
     <!-- Bound recovery from large changes in ambient light. -->
