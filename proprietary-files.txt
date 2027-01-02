@@ -1031,6 +1031,7 @@ odm/lib64/libtfavib.so
 odm/lib64/vendor.aac.hardware.richtap.vibrator-V2-ndk.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.oplusvibrator-V2-ndk.so
 odm/lib64/vendor.oplus.hardware.vibrator-V1-ndk.so
+vendor/etc/excluded-input-devices.xml
 vendor/lib64/hw/vibrator.default.so
 
 # Vibrator firmware
